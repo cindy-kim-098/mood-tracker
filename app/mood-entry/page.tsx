@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -9,6 +9,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { Card } from '@/components/ui/card'
 import { MoodCharacter } from '@/components/features/mood-character'
 import { MoodSlider } from '@/components/features/mood-slider'
+import { saveMoodEntry, getMoodEntryByDate } from '@/lib/storage/mood-storage'
 
 export default function MoodEntryPage() {
   const router = useRouter()
@@ -18,20 +19,38 @@ export default function MoodEntryPage() {
   const [journal, setJournal] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
 
+  // Check if entry exists for today
+  useEffect(() => {
+    const today = new Date()
+    const existingEntry = getMoodEntryByDate(today)
+    if (existingEntry) {
+      setMood(existingEntry.mood)
+      setSleepHours(existingEntry.sleep_hours)
+      setStressLevel(existingEntry.stress_level)
+      setJournal(existingEntry.journal || '')
+    }
+  }, [])
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsSubmitting(true)
 
     try {
-      // TODO: Submit to Supabase
-      console.log({ mood, sleepHours, stressLevel, journal })
+      saveMoodEntry({
+        user_id: 'local-user', // Will be replaced with actual user ID when auth is added
+        mood,
+        sleep_hours: sleepHours,
+        stress_level: stressLevel,
+        journal: journal || undefined,
+      })
       
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1000))
+      // Small delay for UX
+      await new Promise(resolve => setTimeout(resolve, 500))
       
       router.push('/dashboard')
     } catch (error) {
       console.error('Error saving mood entry:', error)
+      alert('Failed to save entry. Please try again.')
     } finally {
       setIsSubmitting(false)
     }
