@@ -1,52 +1,12 @@
-# MoodTracker 💫
-
-A beautiful, friendly mood tracking app built with Next.js, Tailwind CSS, and Supabase to help users understand their emotional wellbeing.
+# MoodTracker 
 
 ## Features
 
-- 📝 **Daily Mood Entry** - Log your mood, sleep hours, and stress levels quickly
-- 📊 **Visual Dashboard** - See your emotional trends with interactive charts
-- 💬 **AI Assistant** - Get personalized reflections and tips based on your data
-- 🎨 **Beautiful UI** - Soft pastel colors and smooth animations inspired by modern design
-- 🔐 **Authentication** - Secure user accounts with Supabase Auth (optional)
+- **Daily Mood Entry** - Log your mood, sleep hours, and stress levels quickly
+- **Visual Dashboard** - See your emotional trends with interactive charts
+- **AI Assistant** - Get personalized reflections and tips based on your data
+- **Authentication** - Secure user accounts with Supabase Auth 
 
-## Getting Started
-
-### Prerequisites
-
-- Node.js 18+ 
-- npm or yarn
-- Supabase account (for production)
-- OpenAI API key (for chatbot features)
-
-### Installation
-
-1. Clone the repository:
-```bash
-git clone <repository-url>
-cd mood-tracker
-```
-
-2. Install dependencies:
-```bash
-npm install
-```
-
-3. Set up environment variables:
-Create a `.env.local` file in the root directory:
-
-```env
-NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
-OPENAI_API_KEY=your_openai_api_key
-```
-
-4. Run the development server:
-```bash
-npm run dev
-```
-
-5. Open [http://localhost:3000](http://localhost:3000) in your browser
 
 ## Project Structure
 
@@ -69,13 +29,12 @@ mood-tracker/
 
 ## Tech Stack
 
-- **Next.js 15** - React framework
-- **TypeScript** - Type safety
-- **Tailwind CSS** - Styling
-- **Supabase** - Database and authentication
-- **OpenAI API** - AI chatbot
-- **Radix UI** - Accessible components
-- **Framer Motion** - Animations (optional)
+- **Next.js 15**
+- **TypeScript** 
+- **Tailwind CSS**
+- **Supabase** 
+- **OpenAI API** 
+- **Radix UI** 
 
 ## Features Overview
 
